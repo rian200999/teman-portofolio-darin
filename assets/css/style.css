@@ -1,0 +1,240 @@
+/* =========================================
+   TEMA ADMIN DASHBOARD WARM EARTHY (KREM/COKLAT)
+   ========================================= */
+:root {
+    --dr-bg-main: #FCF9F2;       /* Krem terang (Background Utama) */
+    --dr-sidebar: #FFFFFF;       /* Putih bersih (Sidebar & Card) */
+    --dr-border: #E8DECC;        /* Coklat pudar (Garis border) */
+    --dr-text: #4A3B32;          /* Coklat Gelap (Teks utama) */
+    --dr-text-muted: #8C7A6B;    /* Coklat medium (Teks redup) */
+    --dr-accent: #D49A00;        /* Kuning Emas/Mustard (Aksen) */
+    --dr-accent-light: #FDF5DB;  /* Kuning super pudar (Hover/Badge bg) */
+}
+
+body {
+    background-color: var(--dr-bg-main);
+    color: var(--dr-text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+    overflow: hidden; /* Scroll hanya di dalam konten kanan */
+}
+
+.dr-dashboard-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* =========================================
+   SIDEBAR KIRI
+   ========================================= */
+.dr-sidebar {
+    width: 280px;
+    background-color: var(--dr-sidebar);
+    border-right: 1px solid var(--dr-border);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.dr-profile-area { text-align: center; margin-bottom: 40px; }
+.dr-profile-area img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--dr-accent-light); margin-bottom: 15px; }
+.dr-profile-area h2 { font-size: 20px; font-weight: 800; margin: 0 0 5px; color: var(--dr-text); }
+.dr-profile-area p { font-size: 13px; color: var(--dr-accent); font-weight: 700; margin: 0; }
+
+.dr-menu { list-style: none; padding: 0; margin: 0 0 auto 0; }
+.dr-menu li { margin-bottom: 8px; }
+.dr-menu a {
+    display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+    text-decoration: none; color: var(--dr-text-muted); font-size: 14px; font-weight: 600;
+    border-radius: 8px; transition: 0.2s;
+}
+.dr-menu a i { font-size: 20px; }
+.dr-menu a:hover, .dr-menu a.active { background-color: var(--dr-accent-light); color: var(--dr-accent); }
+
+.dr-hire-btn {
+    width: 100%; padding: 14px; background: var(--dr-accent); color: #FFF;
+    border: none; border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.2s; font-size: 14px;
+}
+.dr-hire-btn:hover { background: #B38100; transform: translateY(-2px); }
+
+/* =========================================
+   KONTEN KANAN (MAIN AREA)
+   ========================================= */
+.dr-main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* NAVBAR ATAS (Top Bar) */
+.dr-topbar {
+    background: var(--dr-sidebar);
+    padding: 16px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--dr-border);
+}
+.dr-topbar h1 { font-size: 18px; font-weight: 800; margin: 0; color: var(--dr-text); }
+.dr-sosmed { display: flex; gap: 15px; }
+.dr-sosmed a { color: var(--dr-text-muted); font-size: 22px; transition: 0.2s; }
+.dr-sosmed a:hover { color: var(--dr-accent); }
+
+/* AREA KONTEN (Bisa di-scroll) */
+.dr-content-area {
+    padding: 40px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* =========================================
+   WIDGET / SUMMARY AREA
+   ========================================= */
+.dr-widget-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 40px; }
+.dr-widget-card { background: var(--dr-sidebar); border: 1px solid var(--dr-border); border-radius: 12px; padding: 20px; display: flex; align-items: center; gap: 16px; }
+.dr-widget-icon { width: 50px; height: 50px; border-radius: 12px; background: var(--dr-accent-light); color: var(--dr-accent); display: flex; align-items: center; justify-content: center; font-size: 24px; }
+.dr-widget-info h3 { margin: 0 0 4px; font-size: 24px; font-weight: 800; color: var(--dr-text); }
+.dr-widget-info p { margin: 0; font-size: 12px; font-weight: 600; color: var(--dr-text-muted); text-transform: uppercase; }
+
+/* SUMMARY TEXT */
+.dr-summary-box { background: var(--dr-sidebar); border: 1px solid var(--dr-border); border-radius: 12px; padding: 30px; margin-bottom: 40px; }
+.dr-summary-box h2 { margin: 0 0 16px; font-size: 20px; color: var(--dr-text); }
+.dr-summary-box p { font-size: 14.5px; line-height: 1.7; color: var(--dr-text-muted); margin: 0; }
+
+/* =========================================
+   PORTFOLIO FILTER & GRID
+   ========================================= */
+.dr-filter-menu { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+.dr-filter-btn {
+    background: var(--dr-sidebar); border: 1px solid var(--dr-border); color: var(--dr-text-muted);
+    padding: 8px 16px; border-radius: 100px; cursor: pointer; font-weight: 600; font-size: 13px; transition: 0.2s; font-family: inherit;
+}
+.dr-filter-btn:hover, .dr-filter-btn.active {
+    background: var(--dr-accent); color: #FFF; border-color: var(--dr-accent);
+}
+
+.dr-portfolio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.dr-card {
+    background: var(--dr-sidebar); border: 1px solid var(--dr-border); border-radius: 12px;
+    padding: 24px; display: flex; flex-direction: column; transition: 0.2s;
+}
+.dr-card:hover { border-color: var(--dr-accent); box-shadow: 0 10px 25px rgba(212, 154, 0, 0.1); transform: translateY(-4px); }
+
+.dr-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.dr-badge { background: var(--dr-accent-light); color: var(--dr-accent); padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+.dr-date { font-size: 12px; color: var(--dr-text-muted); font-weight: 600; }
+
+.dr-card h3 { font-size: 16px; margin: 0 0 10px; color: var(--dr-text); line-height: 1.4; }
+.dr-card p { font-size: 13px; color: var(--dr-text-muted); flex-grow: 1; margin-bottom: 20px; line-height: 1.6; }
+
+.dr-card-footer { border-top: 1px dashed var(--dr-border); padding-top: 16px; display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--dr-text-muted); }
+.dr-card-footer .kol-count { color: var(--dr-accent); }
+.meta-item { display: flex; align-items: center; gap: 6px; }
+.meta-item i { font-size: 16px; }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .dr-portfolio-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+    .dr-dashboard-container { flex-direction: column; height: auto; }
+    .dr-sidebar { width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--dr-border); padding: 20px; box-sizing: border-box;}
+    .dr-main-content { height: auto; }
+    .dr-widget-row { grid-template-columns: 1fr; }
+    .dr-menu { display: flex; gap: 10px; overflow-x: auto; margin-bottom: 20px; }
+    .dr-menu a { white-space: nowrap; }
+}
+
+/* Resume */
+
+/* =========================================
+   TIMELINE EXPERIENCE & SKILLS (RESUME)
+   ========================================= */
+.dr-timeline { 
+    border-left: 2px solid var(--dr-border); 
+    padding-left: 24px; 
+    position: relative; 
+    margin-left: 8px; 
+}
+
+.dr-timeline-item { 
+    margin-bottom: 32px; 
+    position: relative; 
+}
+.dr-timeline-item:last-child { margin-bottom: 0; }
+
+/* Titik di garis timeline */
+.dr-timeline-dot { 
+    position: absolute; 
+    left: -31px; 
+    top: 4px; 
+    width: 14px; 
+    height: 14px; 
+    border-radius: 50%; 
+    background: var(--dr-accent); 
+    border: 3px solid var(--dr-sidebar); 
+}
+
+.dr-timeline-date { 
+    font-size: 12px; 
+    font-weight: 800; 
+    color: var(--dr-text-muted); 
+    display: block; 
+    margin-bottom: 6px; 
+    text-transform: uppercase;
+}
+
+.dr-timeline-item h3 { 
+    font-size: 16px; 
+    margin: 0 0 4px; 
+    color: var(--dr-text); 
+    font-weight: 800;
+}
+
+.dr-timeline-item h4 { 
+    font-size: 14px; 
+    margin: 0 0 12px; 
+    font-weight: 600; 
+    color: var(--dr-accent); 
+}
+
+.dr-timeline-item ul { 
+    margin: 0; 
+    padding-left: 16px; 
+    font-size: 13px; 
+    color: var(--dr-text-muted); 
+    line-height: 1.6; 
+}
+.dr-timeline-item ul li { margin-bottom: 6px; }
+
+/* Wadah Skill Tags */
+.dr-skills-wrapper { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 10px; 
+}
+
+.dr-skill-badge { 
+    background: var(--dr-bg-main); 
+    border: 1px solid var(--dr-border); 
+    color: var(--dr-text); 
+    padding: 10px 16px; 
+    border-radius: 8px; 
+    font-size: 12.5px; 
+    font-weight: 600; 
+    transition: 0.2s;
+}
+
+.dr-skill-badge:hover { 
+    border-color: var(--dr-accent); 
+    color: var(--dr-accent); 
+    background: var(--dr-accent-light);
+}
+
+/* Responsif Fix untuk Tablet/HP */
+@media (max-width: 900px) {
+    .dr-resume-flex { flex-direction: column; gap: 40px !important; }
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darin Nur Azizah | Account Excecutive & KOL Specialist Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <!-- 1. Panggil Data JSON di Head agar dimuat pertama kali -->
+    <script src="assets/js/portfolio-data.js"></script>
+</head>
+<body>
+
+    <div class="dr-dashboard-container">
+        <!-- SIDEBAR -->
+        <div id="sidebar-placeholder" class="dr-sidebar"></div>
+
+        <!-- MAIN KONTEN -->
+        <main class="dr-main-content">
+            <div id="navbar-placeholder"></div>
+            
+            <div class="dr-content-area">
+                <div id="summary-placeholder"></div>
+                <div id="resume-placeholder"></div>
+                <div id="campaigns-placeholder"></div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Fungsi untuk mengambil file HTML
+        async function loadSection(id, url) {
+            try {
+                const response = await fetch(url);
+                if (response.ok) {
+                    document.getElementById(id).innerHTML = await response.text();
+                } else {
+                    console.error(`Gagal memuat ${url}`);
+                }
+            } catch (error) {
+                console.error(`Error saat memuat ${url}:`, error);
+            }
+        }
+
+        // Fungsi Render Portfolio (Dipindah ke sini)
+        function renderPortfolio() {
+            if (typeof campaignData === 'undefined') {
+                console.error("Data campaignData belum terbaca.");
+                return;
+            }
+
+            const grid = document.getElementById('campaign-grid');
+            const filterContainer = document.getElementById('filter-container');
+            
+            if (!grid || !filterContainer) return; // Pastikan elemen HTML sudah ada
+
+            // 1. Ekstrak Kategori Unik untuk Tombol
+            const uniqueCategories = [...new Set(campaignData.map(item => item.category))];
+            uniqueCategories.forEach(category => {
+                const filterClass = category.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+                const btnHTML = `<button class="dr-filter-btn" data-filter="${filterClass}">${category}</button>`;
+                filterContainer.insertAdjacentHTML('beforeend', btnHTML);
+            });
+
+            // 2. Render Semua Card Portfolio
+            campaignData.forEach(item => {
+                const filterClass = item.category.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+                const cardHTML = `
+                    <div class="dr-card ${filterClass}">
+                        <div class="dr-card-header">
+                            <span class="dr-badge">${item.brand}</span>
+                            <span class="dr-date">${item.period}</span>
+                        </div>
+                        <h3>${item.title}</h3>
+                        <p>Role: ${item.role}</p>
+                        <div class="dr-card-footer">
+                            <span class="meta-item"><i class='bx bxl-tiktok'></i> ${item.platform}</span>
+                            <span class="meta-item kol-count"><i class='bx bxs-user-account'></i> ${item.kolCount} KOLs</span>
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML('beforeend', cardHTML);
+            });
+
+            // 3. Tambahkan Event Listener untuk Filter
+            const filterBtns = document.querySelectorAll('.dr-filter-btn');
+            const cards = document.querySelectorAll('.dr-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    cards.forEach(card => {
+                        if (filterValue === 'all' || card.classList.contains(filterValue)) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+
+        // Eksekusi berurutan
+        async function initPage() {
+            await loadSection('sidebar-placeholder', 'sections/sidebar.html');
+            await loadSection('navbar-placeholder', 'sections/navbar.html');
+            await loadSection('summary-placeholder', 'sections/summary.html');
+            await loadSection('resume-placeholder', 'sections/resume.html');
+            
+            // Tunggu kerangka campaigns dimuat sampai selesai
+            await loadSection('campaigns-placeholder', 'sections/campaigns.html');
+            
+            // Setelah kerangka HTML siap, baru eksekusi render data
+            renderPortfolio();
+        }
+
+        document.addEventListener("DOMContentLoaded", initPage);
+    </script>
+</body>
+</html>
