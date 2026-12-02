@@ -1,17 +1,20 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Darin Nur Azizah | Account Excecutive & KOL Specialist Dashboard</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="stylesheet" href="assets/css/style.css">
-    
+
     <!-- 1. Panggil Data JSON di Head agar dimuat pertama kali -->
     <script src="assets/js/portfolio-data.js"></script>
 </head>
+
 <body>
 
     <div class="dr-dashboard-container">
@@ -21,7 +24,7 @@
         <!-- MAIN KONTEN -->
         <main class="dr-main-content">
             <div id="navbar-placeholder"></div>
-            
+
             <div class="dr-content-area">
                 <div id="summary-placeholder"></div>
                 <div id="resume-placeholder"></div>
@@ -54,7 +57,7 @@
 
             const grid = document.getElementById('campaign-grid');
             const filterContainer = document.getElementById('filter-container');
-            
+
             if (!grid || !filterContainer) return; // Pastikan elemen HTML sudah ada
 
             // 1. Ekstrak Kategori Unik untuk Tombol
@@ -75,7 +78,10 @@
                             <span class="dr-date">${item.period}</span>
                         </div>
                         <h3>${item.title}</h3>
-                        <p>Role: ${item.role}</p>
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <p style="margin: 0;">Role: ${item.role}</p>
+                            <p style="margin: 0; margin-bottom: 15px;">Project: ${item.project}</p>
+                        </div>
                         <div class="dr-card-footer">
                             <span class="meta-item"><i class='bx bxl-tiktok'></i> ${item.platform}</span>
                             <span class="meta-item kol-count"><i class='bx bxs-user-account'></i> ${item.kolCount} KOLs</span>
@@ -113,10 +119,10 @@
             await loadSection('navbar-placeholder', 'sections/navbar.html');
             await loadSection('summary-placeholder', 'sections/summary.html');
             await loadSection('resume-placeholder', 'sections/resume.html');
-            
+
             // Tunggu kerangka campaigns dimuat sampai selesai
             await loadSection('campaigns-placeholder', 'sections/campaigns.html');
-            
+
             // Setelah kerangka HTML siap, baru eksekusi render data
             renderPortfolio();
         }
@@ -124,4 +130,5 @@
         document.addEventListener("DOMContentLoaded", initPage);
     </script>
 </body>
+
 </html>
